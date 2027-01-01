@@ -1,0 +1,200 @@
+[
+  {
+    "model_dir": "muse-spark-1.3",
+    "tasks_attempted": 24,
+    "pass_at_1": 2,
+    "repair_attempted": 22,
+    "pass_after_repair": 10,
+    "first_attempt_failures": {
+      "rustism_let_mut": 18,
+      "rustism_dot_path": 4
+    },
+    "repair_failures": {
+      "str_indexing": 6,
+      "rustism_as_cast": 3,
+      "hallucinated_stdlib": 3,
+      "type_mismatch": 2
+    },
+    "by_tier": {
+      "easy": {
+        "tasks": 8,
+        "pass_at_1": 2,
+        "pass_after_repair": 5
+      },
+      "medium": {
+        "tasks": 8,
+        "pass_at_1": 0,
+        "pass_after_repair": 3
+      },
+      "hard": {
+        "tasks": 8,
+        "pass_at_1": 0,
+        "pass_after_repair": 2
+      }
+    },
+    "repair_transitions": [
+      {
+        "from": "rustism_let_mut",
+        "to": "pass",
+        "count": 7
+      },
+      {
+        "from": "rustism_let_mut",
+        "to": "str_indexing",
+        "count": 4
+      },
+      {
+        "from": "rustism_let_mut",
+        "to": "hallucinated_stdlib",
+        "count": 3
+      },
+      {
+        "from": "rustism_let_mut",
+        "to": "rustism_as_cast",
+        "count": 2
+      },
+      {
+        "from": "rustism_dot_path",
+        "to": "str_indexing",
+        "count": 2
+      },
+      {
+        "from": "rustism_let_mut",
+        "to": "type_mismatch",
+        "count": 2
+      },
+      {
+        "from": "rustism_dot_path",
+        "to": "rustism_as_cast",
+        "count": 1
+      },
+      {
+        "from": "rustism_dot_path",
+        "to": "pass",
+        "count": 1
+      }
+    ],
+    "per_task": {
+      "add": {
+        "tier": "easy",
+        "first": "pass",
+        "repair": null
+      },
+      "binary-search": {
+        "tier": "medium",
+        "first": "rustism_let_mut",
+        "repair": "rustism_as_cast"
+      },
+      "brackets": {
+        "tier": "hard",
+        "first": "rustism_dot_path",
+        "repair": "str_indexing"
+      },
+      "caesar": {
+        "tier": "medium",
+        "first": "rustism_dot_path",
+        "repair": "rustism_as_cast"
+      },
+      "count-vowels": {
+        "tier": "easy",
+        "first": "rustism_let_mut",
+        "repair": "str_indexing"
+      },
+      "csv-sum": {
+        "tier": "hard",
+        "first": "rustism_let_mut",
+        "repair": "rustism_as_cast"
+      },
+      "dedup": {
+        "tier": "medium",
+        "first": "rustism_dot_path",
+        "repair": "pass"
+      },
+      "distinct-words": {
+        "tier": "medium",
+        "first": "rustism_dot_path",
+        "repair": "str_indexing"
+      },
+      "factorial": {
+        "tier": "easy",
+        "first": "rustism_let_mut",
+        "repair": "pass"
+      },
+      "fib-memo": {
+        "tier": "hard",
+        "first": "rustism_let_mut",
+        "repair": "pass"
+      },
+      "gcd": {
+        "tier": "medium",
+        "first": "rustism_let_mut",
+        "repair": "pass"
+      },
+      "is-even": {
+        "tier": "easy",
+        "first": "pass",
+        "repair": null
+      },
+      "is-prime": {
+        "tier": "medium",
+        "first": "rustism_let_mut",
+        "repair": "pass"
+      },
+      "longest-run": {
+        "tier": "hard",
+        "first": "rustism_let_mut",
+        "repair": "hallucinated_stdlib"
+      },
+      "max3": {
+        "tier": "easy",
+        "first": "rustism_let_mut",
+        "repair": "pass"
+      },
+      "merge-sorted": {
+        "tier": "hard",
+        "first": "rustism_let_mut",
+        "repair": "pass"
+      },
+      "palindrome": {
+        "tier": "easy",
+        "first": "rustism_let_mut",
+        "repair": "str_indexing"
+      },
+      "reverse-str": {
+        "tier": "easy",
+        "first": "rustism_let_mut",
+        "repair": "str_indexing"
+      },
+      "rle": {
+        "tier": "medium",
+        "first": "rustism_let_mut",
+        "repair": "str_indexing"
+      },
+      "roman": {
+        "tier": "hard",
+        "first": "rustism_let_mut",
+        "repair": "hallucinated_stdlib"
+      },
+      "rpn": {
+        "tier": "hard",
+        "first": "rustism_let_mut",
+        "repair": "hallucinated_stdlib"
+      },
+      "sort-desc": {
+        "tier": "medium",
+        "first": "rustism_let_mut",
+        "repair": "type_mismatch"
+      },
+      "sum-to": {
+        "tier": "easy",
+        "first": "rustism_let_mut",
+        "repair": "pass"
+      },
+      "two-sum": {
+        "tier": "hard",
+        "first": "rustism_let_mut",
+        "repair": "type_mismatch"
+      }
+    }
+  }
+]

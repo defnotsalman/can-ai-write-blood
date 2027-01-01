@@ -26,6 +26,10 @@ Phase 1 (task suite, grading harness, repair loop, leaderboard) is done and veri
 
 Raw outputs: `results/muse-spark-1.3/` (attempt + repair + diagnostics). Re-grade them yourself with the harness.
 
+## Failure analysis
+
+Scores say when a model fails; [`docs/failure-analysis.md`](docs/failure-analysis.md) says why. `python3 -m harness.analyze --write` classifies every published diagnostic into a fine-grained taxonomy, breaks results down by tier, and tracks how failures move after repair feedback. For the first run: attempt 1 failed on `let mut` 18 times and `Vec::new()` 4 times; after repair the survivors were mostly string indexing (`s[i]` instead of `s.byte(i)`, 6 tasks) — the kind of thing compiler feedback alone does not teach. Machine-readable output: `results/failure-analysis.json`.
+
 Baseline proof the grader discriminates (Blood 0.0.30, 24 tasks):
 
 | Baseline | Compiles | pass@1 |
