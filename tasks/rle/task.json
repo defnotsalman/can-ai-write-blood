@@ -1,0 +1,7 @@
+{
+  "id": "rle",
+  "tier": "medium",
+  "title": "Run-length encode",
+  "signature": "pub fn solve(s: str) -> str",
+  "spec": "Encode runs as char+count, e.g. aaab -> a3b1. Empty -> empty."
+}

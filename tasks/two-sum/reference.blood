@@ -1,0 +1,10 @@
+namespace bench
+
+pub fn solve(v: Vec<i64>, target: i64) -> i64 {
+    let i: u64 = 0
+    while i < v.len() { let j = i + 1
+    while j < v.len() { if v[i] + v[j] == target { return i.to_i64() * 1000 + j.to_i64() }
+    j = j + 1 }
+    i = i + 1 }
+    -1
+}

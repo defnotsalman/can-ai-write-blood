@@ -1,0 +1,7 @@
+{
+  "id": "reverse-str",
+  "tier": "easy",
+  "title": "Reverse ASCII string",
+  "signature": "pub fn solve(s: str) -> str",
+  "spec": "Reverse the bytes of an ASCII string."
+}

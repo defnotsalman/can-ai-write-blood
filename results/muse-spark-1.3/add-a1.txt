@@ -1,0 +1,5 @@
+namespace bench
+
+pub fn solve(a: i64, b: i64) -> i64 {
+    return a + b;
+}

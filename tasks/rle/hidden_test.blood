@@ -1,0 +1,6 @@
+namespace bench
+
+test "hidden" {
+    assert solve("aaab") == "a3b1"
+    assert solve("") == ""
+}

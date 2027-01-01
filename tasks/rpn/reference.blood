@@ -1,0 +1,15 @@
+namespace bench
+
+pub fn solve(s: str) -> i64 fails { std.NotFound, std.Malformed, std.Overflow } {
+    let stack: Vec<i64> = []
+    let parts = s.split(" ")
+    let i: u64 = 0
+    while i < parts.len() { let p = parts[i]
+    if p == "+" || p == "-" || p == "*" { let b = stack.pop()?
+    let a = stack.pop()?
+    if p == "+" { stack.push(a + b) }
+    if p == "-" { stack.push(a - b) }
+    if p == "*" { stack.push(a * b) } } else if p.len() > 0 { stack.push(std.num.parse_i64(p)?) }
+    i = i + 1 }
+    stack.pop()?
+}

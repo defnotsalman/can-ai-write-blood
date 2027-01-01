@@ -1,0 +1,6 @@
+namespace bench
+
+test "hidden" {
+    assert solve(48, 36) == 12
+    assert solve(7, 0) == 7
+}

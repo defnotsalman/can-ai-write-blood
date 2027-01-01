@@ -1,0 +1,9 @@
+namespace bench
+
+pub fn solve(v: Vec<i64>) -> Vec<i64> {
+    let out: Vec<i64> = []
+    let i: u64 = 0
+    while i < v.len() { if !out.contains(v[i]) { out.push(v[i]) }
+    i = i + 1 }
+    out
+}

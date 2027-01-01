@@ -1,0 +1,7 @@
+{
+  "id": "is-even",
+  "tier": "easy",
+  "title": "Even check",
+  "signature": "pub fn solve(n: i64) -> bool",
+  "spec": "Return true iff n is even (0 and negatives count)."
+}

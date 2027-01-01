@@ -1,0 +1,7 @@
+{
+  "id": "roman",
+  "tier": "hard",
+  "title": "Roman numeral to int",
+  "signature": "pub fn solve(s: str) -> i64",
+  "spec": "Convert a valid Roman numeral (I,V,X,L,C,D,M) to integer."
+}

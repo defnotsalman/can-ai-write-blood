@@ -1,0 +1,14 @@
+namespace bench
+
+pub fn solve(s: str) -> bool {
+    let i: i64 = 0;
+    let j: i64 = s.len() - 1;
+    while i < j {
+        if s[i] != s[j] {
+            return false;
+        }
+        i = i + 1;
+        j = j - 1;
+    }
+    return true;
+}

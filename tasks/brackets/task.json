@@ -1,0 +1,7 @@
+{
+  "id": "brackets",
+  "tier": "hard",
+  "title": "Balanced brackets",
+  "signature": "pub fn solve(s: str) -> bool fails { std.NotFound }",
+  "spec": "True iff (), [], {} are balanced and correctly nested."
+}

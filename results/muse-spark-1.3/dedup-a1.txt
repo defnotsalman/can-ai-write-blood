@@ -1,0 +1,22 @@
+namespace bench
+
+pub fn solve(v: Vec<i64>) -> Vec<i64> {
+    let mut out: Vec<i64> = Vec::new();
+    let mut i: u64 = 0;
+    while i < v.len() {
+        let x: i64 = v[i];
+        let mut seen: bool = false;
+        let mut j: u64 = 0;
+        while j < out.len() {
+            if out[j] == x {
+                seen = true;
+            }
+            j = j + 1;
+        }
+        if !seen {
+            out.push(x);
+        }
+        i = i + 1;
+    }
+    return out;
+}

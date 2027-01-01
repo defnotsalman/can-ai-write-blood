@@ -1,0 +1,7 @@
+{
+  "id": "caesar",
+  "tier": "medium",
+  "title": "Caesar shift",
+  "signature": "pub fn solve(s: str, k: u64) -> str fails { std.Malformed }",
+  "spec": "Shift lowercase a-z by k (0<=k<26); leave other bytes unchanged."
+}

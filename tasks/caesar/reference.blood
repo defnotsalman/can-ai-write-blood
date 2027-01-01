@@ -1,0 +1,11 @@
+namespace bench
+
+pub fn solve(s: str, k: u64) -> str fails { std.Malformed } {
+    let out = ""
+    let i: u64 = 0
+    while i < s.len() { let b = s.byte(i)
+    if b >= 97 && b <= 122 { let nb = 97 + (b - 97 + k.to_u8()) % 26
+    out.push(std.text.from_utf8([nb])?) } else { out.push(s[i..i + 1]) }
+    i = i + 1 }
+    out
+}

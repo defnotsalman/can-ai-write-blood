@@ -1,0 +1,8 @@
+namespace bench
+
+pub fn solve(a: i64, b: i64, c: i64) -> i64 {
+    let m = a
+    if b > m { m = b }
+    if c > m { m = c }
+    m
+}

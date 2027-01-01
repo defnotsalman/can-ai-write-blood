@@ -1,0 +1,6 @@
+namespace bench
+
+test "hidden" {
+    assert solve("XIV") == 14
+    assert solve("MCMXCIV") == 1994
+}

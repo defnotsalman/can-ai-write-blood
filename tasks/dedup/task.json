@@ -1,0 +1,7 @@
+{
+  "id": "dedup",
+  "tier": "medium",
+  "title": "Deduplicate preserving order",
+  "signature": "pub fn solve(v: Vec<i64>) -> Vec<i64>",
+  "spec": "Remove duplicates, keep first occurrence order."
+}

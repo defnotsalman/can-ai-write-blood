@@ -1,0 +1,25 @@
+namespace bench
+
+pub fn solve(a: Vec<i64>, b: Vec<i64>) -> Vec<i64> {
+    let result: Vec<i64> = Vec.new();
+    let i: u64 = 0;
+    let j: u64 = 0;
+    while i < a.len() && j < b.len() {
+        if a[i] <= b[j] {
+            result.push(a[i]);
+            i = i + 1;
+        } else {
+            result.push(b[j]);
+            j = j + 1;
+        }
+    }
+    while i < a.len() {
+        result.push(a[i]);
+        i = i + 1;
+    }
+    while j < b.len() {
+        result.push(b[j]);
+        j = j + 1;
+    }
+    return result;
+}

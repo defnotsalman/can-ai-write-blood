@@ -1,0 +1,15 @@
+namespace bench
+
+pub fn solve(a: Vec<i64>, b: Vec<i64>) -> Vec<i64> {
+    let out: Vec<i64> = []
+    let i: u64 = 0
+    let j: u64 = 0
+    while i < a.len() && j < b.len() { if a[i] <= b[j] { out.push(a[i])
+    i = i + 1 } else { out.push(b[j])
+    j = j + 1 } }
+    while i < a.len() { out.push(a[i])
+    i = i + 1 }
+    while j < b.len() { out.push(b[j])
+    j = j + 1 }
+    out
+}

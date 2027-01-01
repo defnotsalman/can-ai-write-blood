@@ -1,0 +1,46 @@
+namespace bench
+
+fn value(c: char) -> i64 {
+    if c == 'I' {
+        return 1;
+    }
+    if c == 'V' {
+        return 5;
+    }
+    if c == 'X' {
+        return 10;
+    }
+    if c == 'L' {
+        return 50;
+    }
+    if c == 'C' {
+        return 100;
+    }
+    if c == 'D' {
+        return 500;
+    }
+    if c == 'M' {
+        return 1000;
+    }
+    return 0;
+}
+
+pub fn solve(s: str) -> i64 {
+    let mut total: i64 = 0;
+    let mut i: i64 = 0;
+    while i < s.len() {
+        let cur: i64 = value(s[i]);
+        if i + 1 < s.len() {
+            let next: i64 = value(s[i + 1]);
+            if cur < next {
+                total = total - cur;
+            } else {
+                total = total + cur;
+            }
+        } else {
+            total = total + cur;
+        }
+        i = i + 1;
+    }
+    return total;
+}

@@ -1,0 +1,14 @@
+namespace bench
+
+pub fn solve(n: i64) -> i64 {
+    if n <= 1 {
+        return 1;
+    }
+    let mut result: i64 = 1;
+    let mut i: i64 = 2;
+    while i <= n {
+        result = result * i;
+        i = i + 1;
+    }
+    return result;
+}

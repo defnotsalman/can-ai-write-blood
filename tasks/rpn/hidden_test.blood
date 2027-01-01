@@ -1,0 +1,6 @@
+namespace bench
+
+test "hidden" {
+    assert solve("3 4 +")? == 7
+    assert solve("5 1 2 + *")? == 15
+}

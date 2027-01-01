@@ -1,0 +1,7 @@
+namespace bench
+
+test "hidden" {
+    assert solve([3, 1, 2])[0] == 3
+    assert solve([3, 1, 2])[2] == 1
+    assert solve([]).len() == 0
+}

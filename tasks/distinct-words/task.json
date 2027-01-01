@@ -1,0 +1,7 @@
+{
+  "id": "distinct-words",
+  "tier": "medium",
+  "title": "Distinct word count",
+  "signature": "pub fn solve(s: str) -> u64",
+  "spec": "Count distinct space-separated words in s (ignore empties)."
+}

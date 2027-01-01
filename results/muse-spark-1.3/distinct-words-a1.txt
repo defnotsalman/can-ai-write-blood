@@ -1,0 +1,43 @@
+namespace bench
+
+pub fn solve(s: str) -> u64 {
+    let mut starts: Vec<u64> = Vec::new();
+    let mut lens: Vec<u64> = Vec::new();
+    let mut i: u64 = 0;
+    while i < s.len() {
+        while i < s.len() && s[i] == 32 {
+            i = i + 1;
+        }
+        if i >= s.len() {
+            return starts.len();
+        }
+        let start: u64 = i;
+        while i < s.len() && s[i] != 32 {
+            i = i + 1;
+        }
+        let word_len: u64 = i - start;
+        let mut seen: bool = false;
+        let mut j: u64 = 0;
+        while j < starts.len() {
+            if lens[j] == word_len {
+                let mut same: bool = true;
+                let mut t: u64 = 0;
+                while t < word_len {
+                    if s[starts[j] + t] != s[start + t] {
+                        same = false;
+                    }
+                    t = t + 1;
+                }
+                if same {
+                    seen = true;
+                }
+            }
+            j = j + 1;
+        }
+        if !seen {
+            starts.push(start);
+            lens.push(word_len);
+        }
+    }
+    return starts.len();
+}

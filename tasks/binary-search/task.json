@@ -1,0 +1,7 @@
+{
+  "id": "binary-search",
+  "tier": "medium",
+  "title": "Binary search",
+  "signature": "pub fn solve(v: Vec<i64>, target: i64) -> i64",
+  "spec": "Index of target in sorted ascending v, or -1."
+}

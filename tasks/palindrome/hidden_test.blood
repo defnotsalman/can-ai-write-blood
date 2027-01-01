@@ -1,0 +1,7 @@
+namespace bench
+
+test "hidden" {
+    assert solve("racecar")
+    assert !solve("hello")
+    assert solve("")
+}

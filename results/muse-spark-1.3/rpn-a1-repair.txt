@@ -1,0 +1,29 @@
+namespace bench
+
+pub fn solve(s: str) -> i64 fails { std.NotFound, std.Malformed, std.Overflow } {
+    let stack: Vec<i64> = Vec.new();
+    let tokens: Vec<str> = s.split(' ');
+    let i: i64 = 0;
+    while i < tokens.len() {
+        let tok: str = tokens[i];
+        if tok.len() == 0 {
+            i = i + 1;
+            continue;
+        }
+        if tok == "+" || tok == "-" || tok == "*" {
+            let b: i64 = stack.pop()?;
+            let a: i64 = stack.pop()?;
+            if tok == "+" {
+                stack.push(a + b);
+            } else if tok == "-" {
+                stack.push(a - b);
+            } else {
+                stack.push(a * b);
+            }
+        } else {
+            stack.push(std.parse_i64(tok)?);
+        }
+        i = i + 1;
+    }
+    return stack.pop()?;
+}

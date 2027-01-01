@@ -1,0 +1,14 @@
+namespace bench
+
+pub fn solve(v: Vec<i64>) -> Vec<i64> {
+    let out = v.clone()
+    let n = out.len()
+    let i: u64 = 0
+    while i < n { let j: u64 = 0
+    while j + 1 < n - i { if out[j] < out[j + 1] { let t = out[j]
+    out[j] = out[j + 1]
+    out[j + 1] = t }
+    j = j + 1 }
+    i = i + 1 }
+    out
+}

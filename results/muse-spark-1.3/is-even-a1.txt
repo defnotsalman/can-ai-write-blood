@@ -1,0 +1,5 @@
+namespace bench
+
+pub fn solve(n: i64) -> bool {
+    return n % 2 == 0;
+}

@@ -1,0 +1,7 @@
+{
+  "id": "csv-sum",
+  "tier": "hard",
+  "title": "Sum CSV integers",
+  "signature": "pub fn solve(s: str) -> i64 fails { std.Malformed, std.Overflow }",
+  "spec": "Sum comma-separated integers; empty string sums to 0."
+}

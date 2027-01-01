@@ -1,0 +1,7 @@
+{
+  "id": "count-vowels",
+  "tier": "easy",
+  "title": "Count vowels",
+  "signature": "pub fn solve(s: str) -> u64",
+  "spec": "Count lowercase aeiou in s."
+}

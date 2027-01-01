@@ -1,0 +1,7 @@
+{
+  "id": "longest-run",
+  "tier": "hard",
+  "title": "Longest run",
+  "signature": "pub fn solve(s: str) -> u64",
+  "spec": "Length of longest run of equal bytes in s."
+}

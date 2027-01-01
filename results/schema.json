@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "can-ai-write-blood result record",
+  "type": "object",
+  "required": [
+    "model",
+    "task_id",
+    "tier",
+    "attempt",
+    "compiles",
+    "passes",
+    "repaired",
+    "error_class",
+    "blood_version",
+    "prompt_sha256",
+    "raw_output_path"
+  ],
+  "properties": {
+    "model": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "tier": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "compiles": {
+      "type": "boolean"
+    },
+    "passes": {
+      "type": "boolean"
+    },
+    "repaired": {
+      "type": "boolean"
+    },
+    "error_class": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "blood_version": {
+      "type": "string"
+    },
+    "prompt_sha256": {
+      "type": "string"
+    },
+    "raw_output_path": {
+      "type": "string"
+    }
+  }
+}

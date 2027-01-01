@@ -1,0 +1,11 @@
+namespace bench
+
+pub fn solve(s: str) -> i64 fails { std.Malformed, std.Overflow } {
+    if s.len() == 0 { return 0 }
+    let parts = s.split(",")
+    let total: i64 = 0
+    let i: u64 = 0
+    while i < parts.len() { total = total + std.num.parse_i64(parts[i].trim())?
+    i = i + 1 }
+    total
+}

@@ -1,0 +1,20 @@
+namespace bench
+
+pub fn solve(s: str) -> i64 {
+    let total: i64 = 0
+    let prev: i64 = 0
+    let i = s.len()
+    while i > 0 { i = i - 1
+    let b = s.byte(i)
+    let v: i64 = 0
+    if b == 73 { v = 1 }
+    if b == 86 { v = 5 }
+    if b == 88 { v = 10 }
+    if b == 76 { v = 50 }
+    if b == 67 { v = 100 }
+    if b == 68 { v = 500 }
+    if b == 77 { v = 1000 }
+    if v < prev { total = total - v } else { total = total + v
+    prev = v } }
+    total
+}

@@ -1,0 +1,11 @@
+namespace bench
+
+pub fn solve(s: str) -> u64 {
+    let m: std.Map<str, u64> = std.Map.new()
+    let words = s.split(" ")
+    let i: u64 = 0
+    while i < words.len() { if words[i].len() > 0 { let cur = m.lookup(words[i]) ?? 0
+    m.insert(move words[i].clone(), move cur + 1) }
+    i = i + 1 }
+    m.len()
+}

@@ -1,0 +1,7 @@
+namespace bench
+
+test "hidden" {
+    assert solve("([{}])")?
+    assert !solve("([)]")?
+    assert !solve("(")?
+}

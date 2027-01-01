@@ -1,0 +1,7 @@
+{
+  "id": "rpn",
+  "tier": "hard",
+  "title": "RPN evaluator",
+  "signature": "pub fn solve(s: str) -> i64 fails { std.NotFound, std.Malformed, std.Overflow }",
+  "spec": "Evaluate space-separated RPN with + - * and integer literals. Assume valid."
+}

@@ -1,0 +1,7 @@
+namespace bench
+
+test "hidden" {
+    assert solve("hello") == 2
+    assert solve("xyz") == 0
+    assert solve("") == 0
+}

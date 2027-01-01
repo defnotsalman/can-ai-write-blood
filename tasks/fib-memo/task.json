@@ -1,0 +1,7 @@
+{
+  "id": "fib-memo",
+  "tier": "hard",
+  "title": "Fibonacci iterative",
+  "signature": "pub fn solve(n: i64) -> i64",
+  "spec": "Return fib(n) with fib(0)=0, fib(1)=1, iteratively."
+}

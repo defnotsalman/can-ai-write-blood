@@ -1,0 +1,7 @@
+{
+  "id": "factorial",
+  "tier": "easy",
+  "title": "Factorial",
+  "signature": "pub fn solve(n: i64) -> i64",
+  "spec": "Return n! for n >= 0; 1 for n <= 1."
+}

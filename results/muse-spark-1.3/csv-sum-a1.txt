@@ -1,0 +1,37 @@
+namespace bench
+
+pub fn solve(s: str) -> i64 fails { std.Malformed, std.Overflow } {
+    if s.len() == 0 {
+        return 0;
+    }
+    let mut total: i64 = 0;
+    let mut i: u64 = 0;
+    while i < s.len() {
+        let mut sign: i64 = 1;
+        if s[i] == 45 {
+            sign = -1;
+            i = i + 1;
+        } else if s[i] == 43 {
+            i = i + 1;
+        }
+        if i >= s.len() || s[i] < 48 || s[i] > 57 {
+            return std.Malformed;
+        }
+        let mut value: i64 = 0;
+        while i < s.len() && s[i] >= 48 && s[i] <= 57 {
+            value = value * 10 + (s[i] as i64 - 48);
+            i = i + 1;
+        }
+        total = total + sign * value;
+        if i < s.len() {
+            if s[i] != 44 {
+                return std.Malformed;
+            }
+            i = i + 1;
+            if i >= s.len() {
+                return std.Malformed;
+            }
+        }
+    }
+    return total;
+}

@@ -1,0 +1,13 @@
+namespace bench
+
+pub fn solve(s: str) -> str {
+    if s.len() == 0 { return "" }
+    let out = ""
+    let i: u64 = 0
+    while i < s.len() { let j = i
+    while j < s.len() && s.byte(j) == s.byte(i) { j = j + 1 }
+    out.push(s[i..i + 1])
+    std.text.push_u64(mut out, j - i)
+    i = j }
+    out
+}

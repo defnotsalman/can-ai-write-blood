@@ -1,0 +1,7 @@
+{
+  "id": "gcd",
+  "tier": "medium",
+  "title": "Greatest common divisor",
+  "signature": "pub fn solve(a: i64, b: i64) -> i64",
+  "spec": "Euclid GCD of non-negative a, b."
+}

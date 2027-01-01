@@ -1,0 +1,7 @@
+{
+  "id": "max3",
+  "tier": "easy",
+  "title": "Maximum of three",
+  "signature": "pub fn solve(a: i64, b: i64, c: i64) -> i64",
+  "spec": "Return the largest of a, b, c."
+}

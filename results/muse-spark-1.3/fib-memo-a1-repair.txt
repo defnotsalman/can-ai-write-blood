@@ -1,0 +1,17 @@
+namespace bench
+
+pub fn solve(n: i64) -> i64 {
+    if n <= 0 {
+        return 0;
+    }
+    let a: i64 = 0;
+    let b: i64 = 1;
+    let i: i64 = 1;
+    while i < n {
+        let next: i64 = a + b;
+        a = b;
+        b = next;
+        i = i + 1;
+    }
+    return b;
+}

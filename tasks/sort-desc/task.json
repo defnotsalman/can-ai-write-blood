@@ -1,0 +1,7 @@
+{
+  "id": "sort-desc",
+  "tier": "medium",
+  "title": "Sort descending",
+  "signature": "pub fn solve(v: Vec<i64>) -> Vec<i64>",
+  "spec": "Return v sorted descending (any algorithm)."
+}

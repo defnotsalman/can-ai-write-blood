@@ -1,0 +1,14 @@
+namespace bench
+
+pub fn solve(s: str) -> bool fails { std.NotFound } {
+    let stack: Vec<u8> = []
+    let i: u64 = 0
+    while i < s.len() { let b = s.byte(i)
+    if b == 40 || b == 91 || b == 123 { stack.push(b) } else if b == 41 || b == 93 || b == 125 { if stack.len() == 0 { return false }
+    let top = stack.pop()?
+    if b == 41 && top != 40 { return false }
+    if b == 93 && top != 91 { return false }
+    if b == 125 && top != 123 { return false } }
+    i = i + 1 }
+    stack.len() == 0
+}

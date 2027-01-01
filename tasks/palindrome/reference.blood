@@ -1,0 +1,9 @@
+namespace bench
+
+pub fn solve(s: str) -> bool {
+    let i: u64 = 0
+    let n = s.len()
+    while i < n / 2 { if s.byte(i) != s.byte(n - 1 - i) { return false }
+    i = i + 1 }
+    true
+}

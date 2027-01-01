@@ -1,0 +1,7 @@
+{
+  "id": "sum-to",
+  "tier": "easy",
+  "title": "Sum 1..n",
+  "signature": "pub fn solve(n: i64) -> i64",
+  "spec": "Return 1+2+...+n; 0 for n <= 0."
+}

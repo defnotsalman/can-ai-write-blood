@@ -1,0 +1,7 @@
+{
+  "id": "two-sum",
+  "tier": "hard",
+  "title": "Two-sum indices",
+  "signature": "pub fn solve(v: Vec<i64>, target: i64) -> i64",
+  "spec": "Return i*1000+j for first pair i<j with v[i]+v[j]==target, else -1."
+}

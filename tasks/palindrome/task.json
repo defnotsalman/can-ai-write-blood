@@ -1,0 +1,7 @@
+{
+  "id": "palindrome",
+  "tier": "easy",
+  "title": "Palindrome check",
+  "signature": "pub fn solve(s: str) -> bool",
+  "spec": "True iff ASCII s reads the same backwards."
+}

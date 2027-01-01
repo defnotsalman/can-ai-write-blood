@@ -1,0 +1,7 @@
+{
+  "id": "merge-sorted",
+  "tier": "hard",
+  "title": "Merge two sorted lists",
+  "signature": "pub fn solve(a: Vec<i64>, b: Vec<i64>) -> Vec<i64>",
+  "spec": "Merge ascending a and b into one ascending list."
+}

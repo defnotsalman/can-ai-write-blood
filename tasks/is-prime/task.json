@@ -1,0 +1,7 @@
+{
+  "id": "is-prime",
+  "tier": "medium",
+  "title": "Primality",
+  "signature": "pub fn solve(n: i64) -> bool",
+  "spec": "True iff n is prime."
+}

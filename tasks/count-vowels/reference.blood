@@ -1,0 +1,10 @@
+namespace bench
+
+pub fn solve(s: str) -> u64 {
+    let c: u64 = 0
+    let i: u64 = 0
+    while i < s.len() { let b = s.byte(i)
+    if b == 97 || b == 101 || b == 105 || b == 111 || b == 117 { c = c + 1 }
+    i = i + 1 }
+    c
+}

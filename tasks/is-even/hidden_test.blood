@@ -1,0 +1,7 @@
+namespace bench
+
+test "hidden" {
+    assert solve(0)
+    assert solve(-4)
+    assert !solve(7)
+}

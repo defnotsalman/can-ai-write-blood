@@ -1,0 +1,17 @@
+namespace bench
+
+pub fn solve(s: str, k: u64) -> str fails { std.Malformed } {
+    let mut out: Vec<u8> = Vec::new();
+    let mut i: u64 = 0;
+    while i < s.len() {
+        let c: u8 = s[i];
+        if c >= 97 && c <= 122 {
+            let shifted: u64 = 97 + ((c as u64 - 97 + k) % 26);
+            out.push(shifted as u8);
+        } else {
+            out.push(c);
+        }
+        i = i + 1;
+    }
+    return std.str_from_bytes(out);
+}

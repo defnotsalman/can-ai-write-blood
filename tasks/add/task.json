@@ -1,0 +1,7 @@
+{
+  "id": "add",
+  "tier": "easy",
+  "title": "Add two integers",
+  "signature": "pub fn solve(a: i64, b: i64) -> i64",
+  "spec": "Return a + b."
+}
