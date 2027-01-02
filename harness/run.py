@@ -36,32 +36,44 @@ def call_openai_compatible(base_url: str, api_key: str, model: str, prompt: str)
     with urllib.request.urlopen(req, timeout=180) as r:
         return json.loads(r.read())["choices"][0]["message"]["content"]
 
-def run_model(model: str, base_url: str, api_key: str, attempts: int = 1, repair: bool = True, out_dir: Path | None = None):
-    """pass@k sampling + one repair round feeding compiler diagnostics back."""
+def run_model(model: str, base_url: str, api_key: str, attempts: int = 1, repair: bool = True, out_dir: Path | None = None, repair_rounds: int = 1, caller=None, grader=None):
+    """pass@k sampling + up to `repair_rounds` repair rounds.
+
+    Each round feeds the latest compiler diagnostics back to the model and
+    re-grades. Records carry `repair_rounds_used` so repair *depth* (how
+    many feedback rounds a pass needed) is measurable, not just pass/fail
+    after one round. `caller`/`grader` are injectable for offline tests.
+    """
+    caller = caller or (lambda prompt: call_openai_compatible(base_url, api_key, model, prompt))
+    grader = grader or grade_candidate
     records = []
     out_dir = out_dir or (ROOT / "results" / model.replace("/", "_"))
     out_dir.mkdir(parents=True, exist_ok=True)
     for task in list_tasks():
         prompt = (TASKS / task["id"] / "prompt.md").read_text()
         for attempt in range(1, attempts + 1):
-            raw = call_openai_compatible(base_url, api_key, model, prompt)
+            raw = caller(prompt)
             raw_path = out_dir / f"{task['id']}-a{attempt}.txt"
             raw_path.write_text(raw)
-            res = grade_candidate(task["id"], extract_code(raw))
+            res = grader(task["id"], extract_code(raw))
             repaired = False
-            if repair and not res.passes:
+            repair_rounds_used = 0
+            rounds = repair_rounds if repair else 0
+            while not res.passes and repair_rounds_used < rounds:
+                repair_rounds_used += 1
                 fix_prompt = prompt + f"\n\nYour previous code failed with these Blood diagnostics:\n{res.diagnostics[-2000:]}\nReturn the complete corrected file only."
-                raw2 = call_openai_compatible(base_url, api_key, model, fix_prompt)
-                (out_dir / f"{task['id']}-a{attempt}-repair.txt").write_text(raw2)
-                res2 = grade_candidate(task["id"], extract_code(raw2))
-                if res2.passes:
-                    res, repaired = res2, True
+                raw2 = caller(fix_prompt)
+                suffix = "-repair" if repair_rounds_used == 1 else f"-repair{repair_rounds_used}"
+                (out_dir / f"{task['id']}-a{attempt}{suffix}.txt").write_text(raw2)
+                res = grader(task["id"], extract_code(raw2))
+                repaired = res.passes
             records.append({"model": model, "task_id": task["id"], "tier": task["tier"],
                 "attempt": attempt, "compiles": res.compiles, "passes": res.passes,
-                "repaired": repaired, "error_class": res.error_class,
+                "repaired": repaired, "repair_rounds_used": repair_rounds_used,
+                "error_class": res.error_class,
                 "blood_version": BLOOD_VERSION_PIN,
                 "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
-                "raw_output_path": str(raw_path.relative_to(ROOT))})
+                "raw_output_path": str(raw_path.relative_to(ROOT)) if raw_path.is_relative_to(ROOT) else str(raw_path)})
     return records
 
 def run_baseline():
@@ -100,6 +112,7 @@ def main(argv=None):
     ap.add_argument("--baseline", action="store_true")
     ap.add_argument("--model"); ap.add_argument("--base-url", default="https://api.openai.com/v1")
     ap.add_argument("--api-key-env", default="OPENAI_API_KEY"); ap.add_argument("--attempts", type=int, default=1)
+    ap.add_argument("--repair-rounds", type=int, default=1, help="compiler-feedback repair rounds per attempt")
     args = ap.parse_args(argv)
     if args.baseline:
         records = run_baseline()
@@ -107,7 +120,7 @@ def main(argv=None):
         key = os.environ.get(args.api_key_env)
         if not key:
             print(f"missing {args.api_key_env}; model run pending, not fabricated", file=sys.stderr); return 2
-        records = run_model(args.model, args.base_url, key, args.attempts)
+        records = run_model(args.model, args.base_url, key, args.attempts, repair_rounds=args.repair_rounds)
     else:
         ap.print_help(); return 1
     (ROOT / "results").mkdir(exist_ok=True)

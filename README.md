@@ -37,6 +37,24 @@ Baseline proof the grader discriminates (Blood 0.0.30, 24 tasks):
 | Reference solutions | 100% | 100% |
 | Empty stub | 46% | 0% |
 
+## Reproducibility audit (2027-01-02)
+
+Published numbers are only worth trusting if anyone can reproduce them from
+the published artefacts alone. `harness/regrade.py` re-grades every raw
+attempt and repair under `results/muse-spark-1.3/` with the real compiler
+and hidden tests — no API keys, no model calls:
+
+```bash
+python3 -m harness.regrade --write --check-claimed
+```
+
+Result: **pass@1 2/24 and 10/24 after repair, exactly matching the claims
+above** (`results/regrade-report.json`). The repair loop is also no longer
+single-shot: `--repair-rounds N` feeds diagnostics back for up to N rounds
+and records `repair_rounds_used` per task, so repair *depth* — how many
+feedback rounds a pass needed — is measurable on the next model runs.
+Harness tests: 17/17.
+
 ## The benchmark
 
 - **24 tiered tasks** (8 easy / 8 medium / 8 hard): strings, ownership-heavy collections, parsers, RPN, Roman numerals, bracket matching, CSV, two-sum…
